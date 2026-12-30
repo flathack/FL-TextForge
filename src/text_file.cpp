@@ -284,6 +284,7 @@ private:
 
     bool Header(std::u16string_view line)
     {
+        if (!line.empty() && line.front() == u'[') line = Trim(line.substr(0, line.find(u';'))); // [names] ; comment
         if (line.size() < 2 || line.front() != u'[' || line.back() != u']') return false;
         const auto inner = Trim(line.substr(1, line.size() - 2));
 
@@ -293,7 +294,7 @@ private:
             section_ = Section::Names;
             return true;
         }
-        if (StartsWithNoCase(inner, "infocard") && (inner.size() == 8 || IsSpace(inner[8])))
+        if (StartsWithNoCase(inner, "infocard"))
         {
             FinishInfocard();
             const auto id = ParseId(Trim(inner.substr(8)));

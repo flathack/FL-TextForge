@@ -35,6 +35,15 @@ int main(int, char** argv)
     ParseTextFile("[names]\n3 = A = B; C", "t", single);
     CHECK(single.names[3] == u"A = B; C" && single.problems.empty());
 
+    // A header must never become part of the infocard above it
+    Texts headers;
+    ParseTextFile("[names] ; my names\n7 = x\n[infocard 8] ; first\none\n[infocard9]\ntwo\n[infocards 10]\nlost\n[infocard 11]\n[Top Secret]; x\n", "t", headers);
+    CHECK(headers.names[7] == u"x" && headers.infocards.size() == 3);
+    CHECK(headers.infocards[8] == body(u"<TEXT>one</TEXT><PARA/>"));
+    CHECK(headers.infocards[9] == body(u"<TEXT>two</TEXT><PARA/>"));
+    CHECK(headers.infocards[11] == body(u"<TEXT>[Top Secret]; x</TEXT><PARA/>"));
+    CHECK(headers.problems == std::vector<std::string>{"t:7: [infocard ID] needs a valid number, section ignored"});
+
     // Markup
     CHECK(BuildInfocard(u"a < b & <x>") == body(u"<TEXT>a &lt; b &amp; &lt;x&gt;</TEXT><PARA/>"));
     CHECK(BuildInfocard(u"<center><B>T</b></center>\n\nx") ==

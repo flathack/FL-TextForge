@@ -39,6 +39,9 @@ Fast, light and <color=#FF8000>expensive</color>.
 
 5. Restart the game to see the changes.
 
+If no log file appears, the line in `freelancer.ini` is missing or the folder is write-protected, as below `C:\Program Files`.
+Keep a Freelancer copy for modding somewhere else, for example in `C:\Games`.
+
 Mistakes in the TXT file are listed in `TextResources.log` as `PROBLEM:` with their line number.
 
 If you use Freelancer Mod Manager, take the `…-FLMM.zip.flmod` package instead. It adds the line to `freelancer.ini`
@@ -96,7 +99,7 @@ TextPacker tells you by how much. It stops if the DLL already contains other tex
 add `--replace` on the command line.
 
 For scripts: `TextPacker.exe <folder with freelancer.ini>` or `TextPacker.exe MyMod.txt [Other.dll] [--replace]`.
-The exit code is 0 if everything worked, 1 if there were problems in the TXT file and 2 if nothing was written.
+The exit code is 0 if everything worked, 1 if there were problems (they are listed) and 2 if TextPacker had to stop.
 
 You can also ship the mod with `TextResources.dll` and the TXT file as they are. The original DLLs then stay untouched,
 and players can edit the texts.
@@ -108,12 +111,12 @@ can stay behind when the mod is deactivated. [How it works](#how-it-works) has t
 ## Limitations
 
 - FLServer needs the same files and the same line, otherwise the server does not know the new names.
-  It uses the same functions as the client, but this has not been tested with FLServer yet.
 - As long as the texts are in the TXT file, programs that read resource DLLs directly do not see them, for example FLAtlas and
   server tools. The same applies to plugins that use `LoadString`. DLLs made by TextPacker do not have this limitation.
 - Changes take effect only after a restart.
 - Freelancer remakes that load resource DLLs only as data do not run `TextResources.dll`. Use DLLs made by TextPacker there.
-- Tested with the original game and FLMM 1.31 under Wine. Reports from Windows and from large mods are welcome.
+- Tested under Wine with the original game, FLServer, HD Edition, the data of Crossfire 2.0 (without its launcher) and FLMM 1.31.
+  Reports from real Windows are welcome. Windows 10 or newer is recommended, older versions need the Universal C Runtime update.
 
 ## How it works
 

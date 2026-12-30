@@ -46,6 +46,17 @@ expect 1 'ID 393217 belongs to no DLL'
 mkdir static && cp resources.dll original.dll hook_test.exe static/ && cp packed/*.dll static/
 (cd static && ls && wine hook_test.exe packed)
 
+# A DLL listed twice keeps its texts, and nothing is left over from the run before
+mkdir twice && cp resources.dll original.dll TextResources.dll "$PACKER" twice/
+printf '[Resources]\nDLL = TextResources.dll\nDLL = original.dll\nDLL = TextResources.dll\n' > twice/freelancer.ini
+printf '[names]\n65537 = one\n131073 = two\n' > twice/TextResources.txt
+expect 1 'listed twice' twice
+grep -q '1 problem(s)' packer.out
+[ -e twice/packed/original.dll ] && grep -qaP 'o\x00n\x00e\x00' twice/packed/TextResources.dll
+printf '[names]\n65537 = one\n' > twice/TextResources.txt
+expect 1 'TextResources.dll: 1 names' twice
+[ ! -e twice/packed/original.dll ]
+
 # A new DLL, then its texts in another DLL
 rm -r packed && printf '[names]\n65537 = first\n65568 = second\n[infocard 65541]\ncard\n' > new.txt
 expect 0 'DLL line 1' new.txt

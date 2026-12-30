@@ -2,7 +2,7 @@
 # Builds the downloads in dist/: one to copy by hand, one for Freelancer Mod Manager, and TextPacker.exe on its own.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-VERSION="${1:-1.1.0}"
+VERSION="${1:-1.1.1}"
 ./build.sh
 rm -rf dist && mkdir -p dist/manual/EXE dist/flmm/FL-TextResources/EXE
 

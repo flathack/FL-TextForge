@@ -250,13 +250,28 @@ void PackGame(const std::wstring& folder)
     std::vector<std::string> dlls = ParseResourceDlls(Read(folder + L"freelancer.ini"));
     dlls.insert(dlls.begin(), "resources.dll");
 
+    // A DLL that is listed twice is loaded once, so only its first number range counts.
+    std::vector<std::wstring> sources;
+    std::set<uint32_t> repeated;
+    for (uint32_t slot = 0; slot < dlls.size(); ++slot)
+    {
+        const std::wstring source = FullPath(folder + Widen(dlls[slot]));
+        const auto same = [&](const std::wstring& other) { return lstrcmpiW(other.c_str(), source.c_str()) == 0; };
+        if (std::any_of(sources.begin(), sources.end(), same))
+        {
+            Problem(dlls[slot] + " is listed twice in [Resources] of freelancer.ini, remove the second line");
+            repeated.insert(slot);
+        }
+        sources.push_back(source);
+    }
+
     Texts texts;
     bool found = false;
-    for (const auto& dll : dlls)
+    for (uint32_t slot = 0; slot < dlls.size(); ++slot)
     {
-        const std::wstring path = FullPath(folder + Widen(dll));
+        const std::wstring& path = sources[slot];
         std::string bytes;
-        if (!ReadWholeFile(path, bytes) || !IsLoader(bytes)) continue;
+        if (repeated.count(slot) || !ReadWholeFile(path, bytes) || !IsLoader(bytes)) continue;
         for (const auto& txtPath : TextFiles(WithoutExtension(path)))
         {
             if (!Exists(txtPath)) continue;
@@ -273,25 +288,27 @@ void PackGame(const std::wstring& folder)
     for (const auto& [id, text] : texts.infocards) bySlot[id >> 16].infocards[id] = text;
     if (bySlot.empty()) throw Error("The TXT file contains no texts");
 
+    // DLLs from the last run could contain texts that are no longer in the TXT files.
+    for (const auto& source : sources) DeleteFileW((folder + L"packed\\" + FileName(source)).c_str());
+
     std::printf("\nWritten to %s:\n", Narrow(folder).c_str());
     for (const auto& [slot, part] : bySlot)
     {
-        if (slot >= dlls.size())
+        if (slot >= dlls.size() || repeated.count(slot))
         {
             ForEachId(part, [](uint32_t id) { Problem("ID " + std::to_string(id) + " belongs to no DLL in [Resources], it was skipped"); });
             continue;
         }
-        const std::wstring source = FullPath(folder + Widen(dlls[slot]));
-        const std::string bytes = Read(source);
-        Pack(IsLoader(bytes) ? EmptyDll() : bytes, part, folder + L"packed\\" + FileName(source));
+        const std::string bytes = Read(sources[slot]);
+        Pack(IsLoader(bytes) ? EmptyDll() : bytes, part, folder + L"packed\\" + FileName(sources[slot]));
     }
 
     // A loader without texts of its own still needs its place, otherwise the numbers of the DLLs after it change.
     for (uint32_t slot = 1; slot < dlls.size(); ++slot)
     {
-        const std::wstring source = FullPath(folder + Widen(dlls[slot]));
         std::string bytes;
-        if (!bySlot.count(slot) && ReadWholeFile(source, bytes) && IsLoader(bytes)) Pack(EmptyDll(), {}, folder + L"packed\\" + FileName(source));
+        if (!bySlot.count(slot) && !repeated.count(slot) && ReadWholeFile(sources[slot], bytes) && IsLoader(bytes))
+            Pack(EmptyDll(), {}, folder + L"packed\\" + FileName(sources[slot]));
     }
     std::printf("\nTo use them, copy the DLLs to the EXE folder of your mod and leave out the TXT files.\n"
                 "freelancer.ini and all numbers stay as they are.\n");
