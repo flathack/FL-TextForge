@@ -1,102 +1,111 @@
 # FL-TextResources
 
-Namen (`ids_name`) und Infocards (`ids_info`) für Freelancer aus einer einfachen TXT-Datei,
-statt Resource-DLLs mit Extra-Tools zu bearbeiten.
+Names (`ids_name`) and infocards (`ids_info`) for Freelancer (2003) from a plain TXT file,
+instead of editing resource DLLs with extra tools.
 
-![Infocard aus der TXT-Datei](docs/infocard.png)
+![Infocard from the TXT file](docs/infocard.png)
 
 ## Installation
 
-`./package.sh` erzeugt in `dist/` zwei fertige Pakete, jeweils mit eigener Anleitung:
+Download one of the two packages from the [latest release](https://github.com/flathack/FL-TextResources/releases/latest).
+Each contains its own instructions.
 
-| Paket | Installation |
+| Package | Installation |
 |---|---|
-| `FL-TextResources-v1.0.0-Manual.zip` | `EXE` in den Freelancer-Ordner kopieren, eine Zeile in `freelancer.ini` ergänzen |
-| `FL-TextResources-v1.0.0-FLMM.zip.flmod` | Mit dem Freelancer Mod Manager öffnen und aktivieren, der Eintrag entsteht automatisch |
+| `FL-TextResources-v…-Manual.zip` | Copy `EXE` into the Freelancer folder and add one line to `freelancer.ini` |
+| `FL-TextResources-v…-FLMM.zip.flmod` | Open with Freelancer Mod Manager and activate, the entry is added automatically |
 
-Beim Kopieren gehört diese Zeile ans **Ende** von `[Resources]` in `EXE\freelancer.ini`:
+For the manual version, this line goes at the **end** of `[Resources]` in `EXE\freelancer.ini`:
 
 ```ini
 DLL = TextResources.dll
 ```
 
-Freelancer vergibt die Nummern nach der Reihenfolge der DLLs. Dazwischen eingefügt, verschiebt die
-Zeile die Nummern aller folgenden DLLs.
+Freelancer assigns the numbers in the order of the DLLs. If you insert the line further up, the
+numbers of all DLLs after it shift.
 
-Mit FLMM die TXT immer unter `mods\FL-TextResources\EXE\` bearbeiten und die Mod dafür
-deaktivieren: Die Kopie im Spielordner ist schreibgeschützt und wird beim Deaktivieren gelöscht.
+With FLMM, always edit the TXT file in `mods\FL-TextResources\EXE\`, and deactivate the mod while you do.
+The copy in the game folder is read-only and is deleted when the mod is deactivated.
 
-## Die TXT-Datei
+## The TXT file
 
 ```ini
-; Kommentar (nur als eigene Zeile)
+; Comment (only on a line of its own)
 
 [names]
-458753 = Adler Mk II
-196766 = Planet Neu-Manhattan
+458753 = Eagle Mk II
+196766 = Planet New Manhattan
 
 [infocard 458755]
-<center><b>Adler Mk II</b></center>
+<center><b>Eagle Mk II</b></center>
 
-Jede Zeile wird ein Absatz.
-<color=#FF8000>Nur für Piloten mit Lizenz.</color>
+Every line becomes a paragraph.
+<color=#FF8000>For licensed pilots only.</color>
 ```
 
-Die Nummer ist dieselbe wie in den INI-Dateien:
+The number is the same as in the INI files:
 
-- **Vorhandene Nummer:** ersetzt den Originaltext, egal aus welcher DLL er kommt.
-- **Neue Nummer:** legt einen Text an, z. B. `ids_name = 458753` in `shiparch.ini`.
+- **Existing number:** replaces the original text, no matter which DLL it comes from.
+- **New number:** adds a text, e.g. `ids_name = 458753` in `shiparch.ini`.
 
-Welche Nummern frei sind, steht nach dem Start in `EXE\TextResources.log`. Mit den sechs
-Original-DLLs sind es 458753 bis 524287. Namen und Infocards haben getrennte Nummernräume,
-trotzdem sollte man jede Nummer nur einmal vergeben: Das Spiel zeigt sonst bei Bedarf die eine statt der anderen an.
+After the game has started, `EXE\TextResources.log` lists the free numbers. With the six original DLLs
+these are 458753 to 524287. Names and infocards are numbered separately, but you should still use each
+number only once: in some places the game shows one when the other is missing.
 
-| In Infocards | Wirkung |
+| In infocards | Effect |
 |---|---|
-| `<b>` `<i>` `<u>` | fett, kursiv, unterstrichen, jeweils mit `</b>` usw. beenden |
-| `<color=#RRGGBB>` … `</color>` | Textfarbe |
-| `<center>` … `</center>`, `<right>` … `</right>` | Ausrichtung, gilt für ganze Zeilen |
-| Text beginnt mit `<RDL>` oder `<?xml` | wird unverändert als Original-XML übernommen |
+| `<b>` `<i>` `<u>` | bold, italic, underlined, each closed with `</b>` etc. |
+| `<color=#RRGGBB>` … `</color>` | text color |
+| `<center>` … `</center>`, `<right>` … `</right>` | alignment, applies to whole lines |
+| Text starts with `<RDL>` or `<?xml` | used unchanged as original XML |
 
-In Namen erzeugt `\n` einen Zeilenumbruch. Als Kodierung gehen UTF-8, UTF-16 und Windows-1252.
+In names, `\n` creates a line break. The file can be UTF-8, UTF-16 or Windows-1252.
 
-**Mehrere Dateien:** Zusätzlich werden alle `*.txt` aus dem Ordner `EXE\TextResources\` gelesen, alphabetisch.
-Bei doppelten Nummern gilt die letzte.
+**Several files:** all `*.txt` files in the folder `EXE\TextResources\` are read as well, in alphabetical order.
+If a number appears more than once, the last one wins.
 
-**Eigener Name:** DLL und TXT dürfen umbenannt werden (`MeinMod.dll` + `MeinMod.txt`). Mehrere Mods
-können so je eine eigene Kopie mit eigenem Nummernbereich verwenden.
+**Your own name:** you can rename the DLL and the TXT file (`MyMod.dll` + `MyMod.txt`). This way several mods
+can each use their own copy with their own range of numbers.
 
-**Fehler** in der TXT stehen mit Zeilennummer als `PROBLEM:` in der Log-Datei.
+**Mistakes** in the TXT file are listed in the log file as `PROBLEM:` with their line number.
 
-## Grenzen
+## Limitations
 
-- Für FLServer dieselben Dateien und dieselbe Zeile verwenden, sonst kennt der Server die neuen Namen nicht.
-  Er nutzt dieselben Funktionen wie der Client, ein Lauf mit FLServer steht aber noch aus.
-- Editoren wie FLAtlas und Server-Tools, die Resource-DLLs direkt lesen, sehen die Texte aus der TXT nicht.
-- Ebenso Plugins, die Texte selbst über `LoadString` holen statt über die Funktionen des Spiels.
-- Änderungen wirken erst nach einem Neustart.
-- Freelancer-Nachbauten, die Resource-DLLs nur als Daten laden, führen die DLL nicht aus.
+- FLServer needs the same files and the same line, otherwise the server does not know the new names.
+  It uses the same functions as the client, but this has not been tested with FLServer yet.
+- Editors such as FLAtlas and server tools that read resource DLLs directly do not see the texts from the TXT file.
+- The same applies to plugins that fetch texts with `LoadString` instead of the game's own functions.
+- Changes take effect only after a restart.
+- Freelancer remakes that load resource DLLs only as data do not run the DLL.
 
-## Technik
+## How it works
 
-Freelancer und FLServer holen jeden Text über `FindResourceExA`, `SizeofResource` und `LoadResource`.
-Die DLL ersetzt beim Laden diese Importe der EXE und liefert eigene Daten für die Nummern aus der TXT.
-Alles andere geht unverändert an Windows. Es gibt keine festen Speicheradressen und keine geänderten Spieldateien.
+Freelancer and FLServer fetch every text with `FindResourceExA`, `SizeofResource` and `LoadResource`.
+When it loads, the DLL replaces these imports of the EXE and supplies its own data for the numbers from the TXT file.
+Everything else goes to Windows unchanged. There are no fixed memory addresses and no modified game files.
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `src/text_file.*` | TXT lesen, Infocard-XML erzeugen (ohne Windows, nativ testbar) |
-| `src/resource_hook.*` | Importe umleiten, Texte ausliefern |
-| `src/dllmain.cpp` | Dateien finden, Log schreiben |
-| `packages/` | Anleitungen und `script.xml` der Pakete |
+| `src/text_file.*` | reads the TXT file, creates the infocard XML (no Windows code, can be tested natively) |
+| `src/resource_hook.*` | redirects the imports, supplies the texts |
+| `src/dllmain.cpp` | finds the files, writes the log |
+| `packages/` | instructions and `script.xml` for the packages |
 
-FLMM trägt jede DLL aus dem `EXE`-Ordner einer Mod selbst unter `[Resources]` ein. Im `script.xml` steht
-der Eintrag deshalb nicht noch einmal, sonst wäre er doppelt (mit FLMM 1.31 geprüft).
+FLMM itself copies every DLL of a mod to `EXE` and adds it to `[Resources]`. Two details of the FLMM package
+come from testing with FLMM 1.31:
+
+- The DLL is in the mod's main folder. Inside the mod's `EXE` folder, FLMM skipped the entry when the mod was activated again.
+- `script.xml` appends a comment to `freelancer.ini`. Without it, the entry stayed behind if FLMM had been
+  restarted before the mod was deactivated.
 
 ```sh
-./build.sh       # MinGW-w64, erzeugt release/EXE/TextResources.dll
-./package.sh     # baut und packt beide Pakete nach dist/, Version als Argument
-tests/run.sh     # Parser nativ, danach die DLL unter Wine
+./build.sh       # MinGW-w64, creates release/EXE/TextResources.dll
+./package.sh     # builds both packages into dist/, takes the version as argument
+tests/run.sh     # parser natively, then the DLL under Wine
 ```
 
-Mit Visual Studio: `cmake -S . -B build -A Win32 && cmake --build build --config Release` (noch nicht getestet).
+With Visual Studio: `cmake -S . -B build -A Win32 && cmake --build build --config Release` (not tested yet).
+
+## License
+
+[MIT](LICENSE)

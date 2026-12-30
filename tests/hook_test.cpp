@@ -40,11 +40,11 @@ int main()
     }
 
     // Own texts; the unused names of the same block are empty
-    CHECK(Name(65537) == L"Neu ä");
+    CHECK(Name(65537) == L"New ä");
     CHECK(Name(65538).empty());
     CHECK(Name(131071) == L"last");
     CHECK(Name(65600) == L"(none)");
-    CHECK(Infocard(65540).find(L"<TEXT>Karte</TEXT>") != std::wstring::npos);
+    CHECK(Infocard(65540).find(L"<TEXT>Card</TEXT>") != std::wstring::npos);
 
     // Replaced and untouched texts of an ordinary resource DLL
     CHECK(Name(131073) == L"replaced");

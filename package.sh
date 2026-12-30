@@ -6,14 +6,15 @@ VERSION="${1:-1.0.0}"
 ./build.sh
 rm -rf dist && mkdir -p dist/manual/EXE dist/flmm/FL-TextResources/EXE
 
-# Windows line ends; a BOM so that old Notepad versions read the umlauts
+# Windows line ends; a BOM so that old Notepad versions save added accents as UTF-8
 windows() { printf '\xEF\xBB\xBF'; sed -e '/^@TEXTS@$/{r packages/texts.txt' -e 'd}' "$1" | sed 's/$/\r/'; }
 
 for target in dist/manual dist/flmm/FL-TextResources; do
-    cp release/EXE/TextResources.dll "$target/EXE/"
     windows release/EXE/TextResources.txt > "$target/EXE/TextResources.txt"
 done
-windows packages/manual/TextResources-LIESMICH.txt > dist/manual/TextResources-LIESMICH.txt
+cp release/EXE/TextResources.dll dist/manual/EXE/
+cp release/EXE/TextResources.dll dist/flmm/FL-TextResources/ # not in EXE: FLMM 1.31 then often forgets the [Resources] entry
+windows packages/manual/TextResources-README.txt > dist/manual/TextResources-README.txt
 windows packages/flmm/readme.txt > dist/flmm/FL-TextResources/readme.txt
 sed 's/$/\r/' packages/flmm/script.xml > dist/flmm/FL-TextResources/script.xml # FLMM 1.31 accepts neither BOM nor XML declaration
 

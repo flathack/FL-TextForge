@@ -21,7 +21,7 @@ for name in resources original; do
     i686-w64-mingw32-gcc -shared -nostdlib -Wl,-e,0 "$name.o" -o "$name.dll"
 done
 printf '[Resources]\nDLL = TextResources.dll\nDLL = original.dll ; text\nDLL = OtherMod.dll\n' > freelancer.ini
-printf '[names]\n65537 = Neu ä\n131073 = replaced\n[infocard 65540]\nKarte\n[infocard 131077]\nnew card\n' > TextResources.txt
+printf '[names]\n65537 = New ä\n131073 = replaced\n[infocard 65540]\nCard\n[infocard 131077]\nnew card\n' > TextResources.txt
 mkdir TextResources && printf '[names]\n131071 = last\n393217 = nowhere\n' > TextResources/more.txt
 printf '[names]\n196609 = other mod\n131075 = by other\n' > OtherMod.txt
 

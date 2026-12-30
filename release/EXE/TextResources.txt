@@ -1,31 +1,31 @@
-; TextResources.txt - Namen und Infocards für Freelancer
+; TextResources.txt - names and infocards for Freelancer
 ;
-; Zeilen, die mit einem Semikolon beginnen, sind Kommentare. Alle Beispiele unten
-; sind deshalb abgeschaltet: zum Ausprobieren das Semikolon am Zeilenanfang entfernen.
+; Lines starting with a semicolon are comments. All examples below are therefore
+; switched off: to try one, remove the semicolon at the start of the line.
 ;
-; Die Nummer ist dieselbe wie in den INI-Dateien (ids_name / ids_info).
-; Eine vorhandene Nummer ersetzt den Originaltext, eine neue legt einen Text an.
+; The number is the same as in the INI files (ids_name / ids_info).
+; An existing number replaces the original text, a new one adds a text.
 ;
-; WICHTIG: Welche Nummern für neue Texte frei sind, steht nach dem ersten Spielstart
-; in EXE\TextResources.log. Bei unverändertem Freelancer sind es 458753 bis 524287,
-; bei Mods mit eigenen DLLs andere.
+; IMPORTANT: after the first game start, EXE\TextResources.log lists the numbers
+; that are free for new texts. In unmodified Freelancer these are 458753 to 524287,
+; in mods with their own DLLs they are different.
 
 
-; --- Namen: Nummer = Text ---------------------------------------------------------
+; --- Names: number = text ----------------------------------------------------------
 
 [names]
-; Schnelltest: ändert den ersten Knopf im Hauptmenü
-;1268 = ES FUNKTIONIERT
+; Quick test: changes the first button of the main menu
+;1268 = IT WORKS
 
-; Neue Namen
-;458753 = Mein erstes Schiff
-;458754 = Meine erste Station
+; New names
+;458753 = My first ship
+;458754 = My first station
 
 
-; --- Infocards: Nummer in die Klammer, der Text darunter ---------------------------
+; --- Infocards: number in the brackets, text below ---------------------------------
 
 ;[infocard 458755]
-;<center><b>Mein erstes Schiff</b></center>
+;<center><b>My first ship</b></center>
 ;<b></b>
-;Jede Zeile wird ein Absatz, leere Zeilen bleiben leer.
-;Möglich sind <b>fett</b>, <i>kursiv</i>, <u>unterstrichen</u> und <color=#FF8000>Farbe</color>.
+;Every line becomes a paragraph, empty lines stay empty.
+;You can use <b>bold</b>, <i>italic</i>, <u>underlined</u> and <color=#FF8000>color</color>.

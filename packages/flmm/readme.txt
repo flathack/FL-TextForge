@@ -1,53 +1,59 @@
 ================================================================================
-  FL-TextResources - Namen und Infocards aus einer TXT-Datei
-  Version für den Freelancer Mod Manager (FLMM)
+  FL-TextResources - names and infocards from a TXT file
+  Version for Freelancer Mod Manager (FLMM)
 ================================================================================
 
 INSTALLATION
 --------------------------------------------------------------------------------
-1. Freelancer schließen.
+1. Close Freelancer.
 
-2. Die Datei mit der Endung .zip.flmod doppelklicken und mit dem Freelancer Mod
-   Manager öffnen.
+2. Double-click the file ending in .zip.flmod and open it with Freelancer Mod
+   Manager.
 
-   Falls das nicht klappt: das ".flmod" am Ende des Dateinamens entfernen, die
-   ZIP entpacken und den Ordner "FL-TextResources" in den Ordner "mods" des Mod
-   Managers kopieren. Dort liegen script.xml und EXE direkt nebeneinander.
+   If that does not work: remove ".flmod" from the end of the file name, extract
+   the ZIP and copy the folder "FL-TextResources" into the "mods" folder of the
+   Mod Manager. script.xml and EXE must be directly inside that folder.
 
-3. Im Mod Manager "FL-TextResources" auswählen und auf "Activate" klicken.
-   Der Eintrag in freelancer.ini wird dabei automatisch angelegt.
+3. Select "FL-TextResources" in the Mod Manager and click "Activate".
+   This adds the entry to freelancer.ini automatically.
 
-4. Das Spiel einmal starten.
+4. Start the game once.
 
-Mods mit eigenen Text-DLLs zuerst aktivieren und FL-TextResources zuletzt.
-Freelancer vergibt die Nummern nach der Reihenfolge der DLLs.
+Activate mods that have their own text DLLs first and FL-TextResources last.
+Freelancer assigns the numbers in the order of the DLLs.
 
 
-FUNKTIONIERT ES?
+DOES IT WORK?
 --------------------------------------------------------------------------------
-Nach dem Start gibt es im Freelancer-Ordner die Datei EXE\TextResources.log.
-Darin stehen die freien Nummern für neue Texte.
+After starting the game there is a file EXE\TextResources.log in the Freelancer
+folder. It lists the numbers that are free for new texts.
 
 
-DIE TXT-DATEI BEARBEITEN
+EDITING THE TXT FILE
 --------------------------------------------------------------------------------
-Immer die Datei im Ordner des Mod Managers bearbeiten:
+Always edit the file in the Mod Manager's folder:
 
       mods\FL-TextResources\EXE\TextResources.txt
 
-1. Im Mod Manager auf "Deactivate" klicken.
-2. Die Datei bearbeiten und speichern.
-3. Wieder auf "Activate" klicken und das Spiel starten.
+1. Click "Deactivate" in the Mod Manager.
+2. Edit and save the file.
+3. Click "Activate" again and start the game.
 
-Die Datei im Freelancer-Ordner ist nur eine Kopie. Der Mod Manager setzt sie auf
-schreibgeschützt und löscht sie beim Deaktivieren.
+The file in the Freelancer folder is only a copy. The Mod Manager makes it
+read-only and deletes it when the mod is deactivated.
 
-Zum Ausprobieren bei der Zeile ";1268 = ES FUNKTIONIERT" das Semikolon am Anfang
-entfernen. Der erste Knopf im Hauptmenü zeigt dann diesen Text.
+To try it out, remove the semicolon at the start of the line ";1268 = IT WORKS".
+The first button of the main menu then shows this text.
 
 @TEXTS@
 
-DEINSTALLATION
+UNINSTALLING
 --------------------------------------------------------------------------------
-Im Mod Manager auf "Deactivate" klicken. Übrig bleiben kann nur die Datei
-EXE\TextResources.log, sie darf gelöscht werden.
+Click "Deactivate" in the Mod Manager. Only EXE\TextResources.log may be left
+over, you can delete it.
+
+
+LICENSE
+--------------------------------------------------------------------------------
+MIT License, Copyright (c) 2026 flathack
+https://github.com/flathack/FL-TextResources
