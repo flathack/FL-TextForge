@@ -47,6 +47,24 @@ The first button of the main menu then shows this text.
 
 @TEXTS@
 
+FINISHING YOUR MOD
+--------------------------------------------------------------------------------
+TextPacker.exe turns the TXT file into ordinary resource DLLs, so that you can
+release your mod without TXT files. Download it from
+https://github.com/flathack/FL-TextResources/releases, copy it to the EXE folder
+of your Freelancer folder while this mod is activated and double-click it. It
+writes the finished DLLs to the folder EXE\packed, your existing DLLs are not
+changed and all numbers stay the same.
+
+To release a new DLL as an FLMM mod, put it into the main folder of your mod, next
+to script.xml. FLMM then adds it to freelancer.ini by itself. Also copy the <data>
+entry from the script.xml of this mod, so that FLMM removes the line again.
+
+You can also drag files onto TextPacker.exe:
+- a TXT file: creates a new DLL
+- a TXT file and a DLL together: adds the texts to a copy of that DLL
+
+
 UNINSTALLING
 --------------------------------------------------------------------------------
 Click "Deactivate" in the Mod Manager. Only EXE\TextResources.log may be left

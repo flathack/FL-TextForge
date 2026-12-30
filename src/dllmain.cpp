@@ -1,66 +1,19 @@
 #include <windows.h>
 
-#include <algorithm>
 #include <string>
 #include <vector>
 
+#include "files.h"
 #include "resource_hook.h"
 #include "text_file.h"
 
 namespace
 {
-bool ReadWholeFile(const std::wstring& path, std::string& out)
-{
-    const HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
-    if (file == INVALID_HANDLE_VALUE) return false;
-    out.resize(GetFileSize(file, nullptr));
-    DWORD read = 0;
-    const bool ok = ReadFile(file, &out[0], static_cast<DWORD>(out.size()), &read, nullptr) && read == out.size();
-    CloseHandle(file);
-    return ok;
-}
-
-void WriteWholeFile(const std::wstring& path, const std::string& text)
-{
-    const HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, 0, nullptr);
-    if (file == INVALID_HANDLE_VALUE) return; // e.g. no write access below Program Files
-    DWORD written = 0;
-    WriteFile(file, text.data(), static_cast<DWORD>(text.size()), &written, nullptr);
-    CloseHandle(file);
-}
-
 std::wstring ModulePath(HMODULE module)
 {
     wchar_t path[MAX_PATH] = {};
     GetModuleFileNameW(module, path, MAX_PATH);
     return path;
-}
-
-std::string Narrow(const std::wstring& s)
-{
-    std::string out(s.size() * 3, '\0');
-    out.resize(WideCharToMultiByte(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), &out[0], static_cast<int>(out.size()), nullptr, nullptr));
-    return out;
-}
-
-std::wstring FileName(const std::wstring& path) { return path.substr(path.find_last_of(L'\\') + 1); }
-std::wstring Folder(const std::wstring& path) { return path.substr(0, path.find_last_of(L'\\') + 1); }
-
-// <name>.txt next to the DLL, then <name>\*.txt in alphabetical order.
-std::vector<std::wstring> TextFiles(const std::wstring& basePath)
-{
-    std::vector<std::wstring> files;
-    WIN32_FIND_DATAW entry;
-    const HANDLE search = FindFirstFileW((basePath + L"\\*.txt").c_str(), &entry);
-    if (search != INVALID_HANDLE_VALUE)
-    {
-        do files.push_back(basePath + L"\\" + entry.cFileName);
-        while (FindNextFileW(search, &entry));
-        FindClose(search);
-    }
-    std::sort(files.begin(), files.end(), [](const auto& a, const auto& b) { return lstrcmpiW(a.c_str(), b.c_str()) < 0; });
-    files.insert(files.begin(), basePath + L".txt");
-    return files;
 }
 
 void Start(HMODULE self)
@@ -97,6 +50,7 @@ void Start(HMODULE self)
         if (lstrcmpiA(name.c_str(), dllName.c_str()) != 0) continue;
         listed = true;
         const size_t base = (i + 1) << 16;
+        // TextPacker.exe recognizes this DLL by the next text, so do not change it.
         log += "Free IDs for new texts: " + std::to_string(base + 1) + " to " + std::to_string(base + 0xFFFF) + "\r\n";
         break;
     }

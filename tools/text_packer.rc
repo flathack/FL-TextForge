@@ -1,0 +1,3 @@
+// An empty resource DLL, the start of every new DLL. Made with:
+//   i686-w64-mingw32-gcc -shared -nostdlib -s -Wl,-e,0,--no-insert-timestamp -xc /dev/null -o empty.dll
+1 RCDATA "empty.dll"

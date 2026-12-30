@@ -1,82 +1,119 @@
 # FL-TextResources
 
-Names (`ids_name`) and infocards (`ids_info`) for Freelancer (2003) from a plain TXT file,
-instead of editing resource DLLs with extra tools.
+**For Freelancer (2003) modders: write names and infocards in a TXT file, restart the game, done.**
+No IDS editor and no resource DLLs to rebuild while you work on your mod. When the mod is finished, `TextPacker.exe`
+turns the TXT file into ordinary resource DLLs.
+
+```ini
+[names]
+458753 = Eagle Mk II
+
+[infocard 458754]
+<center><b>Eagle Mk II</b></center>
+
+Fast, light and <color=#FF8000>expensive</color>.
+```
 
 ![Infocard from the TXT file](docs/infocard.png)
 
-## Installation
+## Quick start
 
-Download one of the two packages from the [latest release](https://github.com/flathack/FL-TextResources/releases/latest).
-Each contains its own instructions.
+1. Download `FL-TextResources-v…-Manual.zip` from the [latest release](https://github.com/flathack/FL-TextResources/releases/latest)
+   and copy its `EXE` folder into your Freelancer folder.
+2. Add this as the **last** DLL line of `[Resources]` in `EXE\freelancer.ini`:
 
-| Package | Installation |
-|---|---|
-| `FL-TextResources-v…-Manual.zip` | Copy `EXE` into the Freelancer folder and add one line to `freelancer.ini` |
-| `FL-TextResources-v…-FLMM.zip.flmod` | Open with Freelancer Mod Manager and activate, the entry is added automatically |
+   ```ini
+   DLL = TextResources.dll
+   ```
 
-For the manual version, this line goes at the **end** of `[Resources]` in `EXE\freelancer.ini`:
+3. Start the game once. `EXE\TextResources.log` now tells you which numbers are free, for example
+   `Free IDs for new texts: 458753 to 524287`.
+4. Write your texts in `EXE\TextResources.txt` and use the numbers in your INI files:
 
-```ini
-DLL = TextResources.dll
-```
+   ```ini
+   [Ship]
+   nickname = eagle_mk2
+   ids_name = 458753
+   ids_info = 458754
+   ```
 
-Freelancer assigns the numbers in the order of the DLLs. If you insert the line further up, the
-numbers of all DLLs after it shift.
+5. Restart the game to see the changes.
 
-With FLMM, always edit the TXT file in `mods\FL-TextResources\EXE\`, and deactivate the mod while you do.
-The copy in the game folder is read-only and is deleted when the mod is deactivated.
+Mistakes in the TXT file are listed in `TextResources.log` as `PROBLEM:` with their line number.
 
-## The TXT file
+If you use Freelancer Mod Manager, take the `…-FLMM.zip.flmod` package instead. It adds the line to `freelancer.ini`
+for you. Edit the TXT file in `mods\FL-TextResources\EXE\` while the mod is deactivated, the copy in the game folder is read-only.
 
-```ini
-; Comment (only on a line of its own)
+## Writing texts
 
-[names]
-458753 = Eagle Mk II
-196766 = Planet New Manhattan
-
-[infocard 458755]
-<center><b>Eagle Mk II</b></center>
-
-Every line becomes a paragraph.
-<color=#FF8000>For licensed pilots only.</color>
-```
-
-The number is the same as in the INI files:
-
-- **Existing number:** replaces the original text, no matter which DLL it comes from.
-- **New number:** adds a text, e.g. `ids_name = 458753` in `shiparch.ini`.
-
-After the game has started, `EXE\TextResources.log` lists the free numbers. With the six original DLLs
-these are 458753 to 524287. Names and infocards are numbered separately, but you should still use each
-number only once: in some places the game shows one when the other is missing.
+- **New number:** adds a text.
+- **Existing number:** replaces the original text, no matter which DLL it is in. `196766 = Planet New Manhattan` is all it takes.
+- Use each number only once, for a name or for an infocard. In some places the game shows one when the other is missing.
+- Lines starting with `;` are comments. The file can be UTF-8, UTF-16 or Windows-1252.
 
 | In infocards | Effect |
 |---|---|
+| New line | new paragraph |
 | `<b>` `<i>` `<u>` | bold, italic, underlined, each closed with `</b>` etc. |
 | `<color=#RRGGBB>` … `</color>` | text color |
 | `<center>` … `</center>`, `<right>` … `</right>` | alignment, applies to whole lines |
 | Text starts with `<RDL>` or `<?xml` | used unchanged as original XML |
 
-In names, `\n` creates a line break. The file can be UTF-8, UTF-16 or Windows-1252.
+In names, `\n` creates a line break.
 
-**Several files:** all `*.txt` files in the folder `EXE\TextResources\` are read as well, in alphabetical order.
-If a number appears more than once, the last one wins.
+**Splitting large mods:** all `*.txt` files in the folder `EXE\TextResources\` are read as well, in alphabetical order,
+for example `ships.txt` and `bases.txt`. If a number appears more than once, the last one wins.
 
-**Your own name:** you can rename the DLL and the TXT file (`MyMod.dll` + `MyMod.txt`). This way several mods
-can each use their own copy with their own range of numbers.
+**Your own name:** rename the DLL and the TXT file together (`MyMod.dll` + `MyMod.txt`) and list that name in `freelancer.ini`.
 
-**Mistakes** in the TXT file are listed in the log file as `PROBLEM:` with their line number.
+## Finishing the mod: TextPacker
+
+`TextPacker.exe` turns the TXT file into ordinary resource DLLs, which also work with editors and server tools.
+It is in the manual package and available as a single download. The result is always written to a new folder `packed`,
+your existing DLLs are not changed.
+
+### Everything in one go
+
+Double-click `TextPacker.exe` in the `EXE` folder. It reads `freelancer.ini` and puts every text into the DLL its number belongs to:
+
+```
+packed\TextResources.dll     your new texts, now an ordinary DLL
+packed\NameResources.dll     the original DLL with the names you replaced
+```
+
+Ship the DLLs from `packed` with your mod and leave out the TXT file. **No number changes** and the line in
+`freelancer.ini` stays the same. Keep the TXT file and the original `TextResources.dll` for the next version of your mod.
+
+### Single files
+
+| Drag onto `TextPacker.exe` | Result |
+|---|---|
+| `MyMod.txt` | a new DLL, `packed\MyMod.dll` |
+| `MyMod.txt` and `Other.dll` together | a copy of `Other.dll` with your texts added, `packed\Other.dll` |
+
+The second way can move texts to a different position in `[Resources]`, which changes their numbers. If a `freelancer.ini` is next to the DLL,
+TextPacker tells you by how much. It stops if the DLL already contains other texts for these numbers, unless you
+add `--replace` on the command line.
+
+For scripts: `TextPacker.exe <folder with freelancer.ini>` or `TextPacker.exe MyMod.txt [Other.dll] [--replace]`.
+The exit code is 0 if everything worked, 1 if there were problems in the TXT file and 2 if nothing was written.
+
+You can also ship the mod with `TextResources.dll` and the TXT file as they are. The original DLLs then stay untouched,
+and players can edit the texts.
+
+**Shipping with FLMM:** put your new DLL into the main folder of your mod, not into its `EXE` folder. FLMM copies it to
+`EXE` and adds it to `[Resources]`. Also copy the `<data>` entry from [our script.xml](packages/flmm/script.xml), otherwise the line
+can stay behind when the mod is deactivated. [How it works](#how-it-works) has the details.
 
 ## Limitations
 
 - FLServer needs the same files and the same line, otherwise the server does not know the new names.
   It uses the same functions as the client, but this has not been tested with FLServer yet.
-- Editors such as FLAtlas and server tools that read resource DLLs directly do not see the texts from the TXT file.
-- The same applies to plugins that fetch texts with `LoadString` instead of the game's own functions.
+- As long as the texts are in the TXT file, programs that read resource DLLs directly do not see them, for example FLAtlas and
+  server tools. The same applies to plugins that use `LoadString`. DLLs made by TextPacker do not have this limitation.
 - Changes take effect only after a restart.
-- Freelancer remakes that load resource DLLs only as data do not run the DLL.
+- Freelancer remakes that load resource DLLs only as data do not run `TextResources.dll`. Use DLLs made by TextPacker there.
+- Tested with the original game and FLMM 1.31 under Wine. Reports from Windows and from large mods are welcome.
 
 ## How it works
 
@@ -88,7 +125,8 @@ Everything else goes to Windows unchanged. There are no fixed memory addresses a
 |---|---|
 | `src/text_file.*` | reads the TXT file, creates the infocard XML (no Windows code, can be tested natively) |
 | `src/resource_hook.*` | redirects the imports, supplies the texts |
-| `src/dllmain.cpp` | finds the files, writes the log |
+| `src/dllmain.cpp` | starts the DLL, writes the log |
+| `tools/text_packer.*` | TextPacker.exe, uses the same TXT reader as the DLL |
 | `packages/` | instructions and `script.xml` for the packages |
 
 FLMM itself copies every DLL of a mod to `EXE` and adds it to `[Resources]`. Two details of the FLMM package
@@ -99,9 +137,9 @@ come from testing with FLMM 1.31:
   restarted before the mod was deactivated.
 
 ```sh
-./build.sh       # MinGW-w64, creates release/EXE/TextResources.dll
-./package.sh     # builds both packages into dist/, takes the version as argument
-tests/run.sh     # parser natively, then the DLL under Wine
+./build.sh       # MinGW-w64, creates TextResources.dll and TextPacker.exe in release/EXE
+./package.sh     # builds the downloads into dist/, takes the version as argument
+tests/run.sh     # TXT reader natively, then the DLL and TextPacker under Wine
 ```
 
 With Visual Studio: `cmake -S . -B build -A Win32 && cmake --build build --config Release` (not tested yet).

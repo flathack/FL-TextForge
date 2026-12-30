@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds the two downloads in dist/: one to copy by hand, one for Freelancer Mod Manager.
+# Builds the downloads in dist/: one to copy by hand, one for Freelancer Mod Manager, and TextPacker.exe on its own.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.1.0}"
 ./build.sh
 rm -rf dist && mkdir -p dist/manual/EXE dist/flmm/FL-TextResources/EXE
 
@@ -12,7 +12,8 @@ windows() { printf '\xEF\xBB\xBF'; sed -e '/^@TEXTS@$/{r packages/texts.txt' -e 
 for target in dist/manual dist/flmm/FL-TextResources; do
     windows release/EXE/TextResources.txt > "$target/EXE/TextResources.txt"
 done
-cp release/EXE/TextResources.dll dist/manual/EXE/
+cp release/EXE/TextResources.dll release/EXE/TextPacker.exe dist/manual/EXE/
+cp release/EXE/TextPacker.exe dist/
 cp release/EXE/TextResources.dll dist/flmm/FL-TextResources/ # not in EXE: FLMM 1.31 then often forgets the [Resources] entry
 windows packages/manual/TextResources-README.txt > dist/manual/TextResources-README.txt
 windows packages/flmm/readme.txt > dist/flmm/FL-TextResources/readme.txt

@@ -1,4 +1,5 @@
 // Stands in for Freelancer.exe: loads the [Resources] DLLs and looks texts up the way the game does.
+// Runs once with the TXT files and once with the DLLs that TextPacker.exe made from them, which must show the same.
 #include <windows.h>
 
 #include <cstdio>
@@ -31,7 +32,7 @@ static std::wstring Infocard(unsigned id)
     return std::wstring(p + 1, SizeofResource(module, found) / 2 - 1);
 }
 
-int main()
+int main(int argc, char**)
 {
     for (const char* dll : {"resources.dll", "TextResources.dll", "original.dll", "OtherMod.dll"})
     {
@@ -58,6 +59,12 @@ int main()
     // A renamed second copy has its own file and slot, and both can change the same block
     CHECK(Name(196609) == L"other mod");
     CHECK(Name(131075) == L"by other");
+
+    if (argc > 1)
+    {
+        std::puts("hook_test with packed DLLs: OK");
+        return 0;
+    }
 
     // Unloading restores the imports
     FreeLibrary(g_modules[3]);

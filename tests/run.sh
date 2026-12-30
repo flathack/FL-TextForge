@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Native parser test, then the real DLL under Wine in a throwaway folder. Run ./build.sh first.
+# Native parser test, then the real DLL and TextPacker.exe under Wine in a throwaway folder. Run ./build.sh first.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 T="$(mktemp -d)"
+PACKER="$PWD/../release/EXE/TextPacker.exe"
 export WINEPREFIX="$T/prefix"
 trap 'wineserver -k 2>/dev/null || true; wineserver -w; rm -rf "$T"' EXIT
 
@@ -25,7 +26,36 @@ printf '[names]\n65537 = New ä\n131073 = replaced\n[infocard 65540]\nCard\n[inf
 mkdir TextResources && printf '[names]\n131071 = last\n393217 = nowhere\n' > TextResources/more.txt
 printf '[names]\n196609 = other mod\n131075 = by other\n' > OtherMod.txt
 
-WINEDEBUG=-all WINEDLLOVERRIDES='mscoree,mshtml=' wine hook_test.exe
+export WINEDEBUG=-all WINEDLLOVERRIDES='mscoree,mshtml='
+wine hook_test.exe
 grep -q 'Free IDs for new texts: 65537 to 131071' TextResources.log
 grep -q 'PROBLEM: ID 393217 belongs to no DLL' TextResources.log
 cat TextResources.log
+
+# TextPacker.exe. expect <exit code> <text in the output> <arguments>
+expect() {
+    local code=0
+    wine TextPacker.exe "${@:3}" > packer.out || code=$?
+    [ "$code" = "$1" ] && grep -q "$2" packer.out || { echo "TextPacker ${*:3}: exit code $code"; cat packer.out; exit 1; }
+}
+cp "$PACKER" .
+sums="$(sha256sum *.dll)"
+
+# All texts of the game: 393217 belongs to no DLL
+expect 1 'ID 393217 belongs to no DLL'
+mkdir static && cp resources.dll original.dll hook_test.exe static/ && cp packed/*.dll static/
+(cd static && ls && wine hook_test.exe packed)
+
+# A new DLL, then its texts in another DLL
+rm -r packed && printf '[names]\n65537 = first\n65568 = second\n[infocard 65541]\ncard\n' > new.txt
+expect 0 'DLL line 1' new.txt
+expect 2 'original.dll already contains other texts for these numbers: 65537, 65568, 65541' new.txt original.dll
+[ ! -e packed/original.dll ]
+expect 0 'add 65536 to every number' new.txt original.dll --replace
+printf '[names]\n5 = free\n' > free.txt
+expect 0 'add 131072 to every number' free.txt original.dll
+expect 2 'belong to several DLLs' TextResources.txt
+expect 2 'Cannot read' missing.txt
+
+[ "$sums" = "$(sha256sum *.dll)" ] # nothing outside of "packed" was changed
+echo 'TextPacker: OK'
