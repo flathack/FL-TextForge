@@ -1,0 +1,31 @@
+; TextResources.txt - Namen und Infocards für Freelancer
+;
+; Zeilen, die mit einem Semikolon beginnen, sind Kommentare. Alle Beispiele unten
+; sind deshalb abgeschaltet: zum Ausprobieren das Semikolon am Zeilenanfang entfernen.
+;
+; Die Nummer ist dieselbe wie in den INI-Dateien (ids_name / ids_info).
+; Eine vorhandene Nummer ersetzt den Originaltext, eine neue legt einen Text an.
+;
+; WICHTIG: Welche Nummern für neue Texte frei sind, steht nach dem ersten Spielstart
+; in EXE\TextResources.log. Bei unverändertem Freelancer sind es 458753 bis 524287,
+; bei Mods mit eigenen DLLs andere.
+
+
+; --- Namen: Nummer = Text ---------------------------------------------------------
+
+[names]
+; Schnelltest: ändert den ersten Knopf im Hauptmenü
+;1268 = ES FUNKTIONIERT
+
+; Neue Namen
+;458753 = Mein erstes Schiff
+;458754 = Meine erste Station
+
+
+; --- Infocards: Nummer in die Klammer, der Text darunter ---------------------------
+
+;[infocard 458755]
+;<center><b>Mein erstes Schiff</b></center>
+;<b></b>
+;Jede Zeile wird ein Absatz, leere Zeilen bleiben leer.
+;Möglich sind <b>fett</b>, <i>kursiv</i>, <u>unterstrichen</u> und <color=#FF8000>Farbe</color>.

@@ -1,0 +1,20 @@
+<script>
+	<header name="FL-TextResources" savesafe="true">
+		<scriptversion>
+			1.3
+		</scriptversion>
+		<author>
+			flathack
+		</author>
+		<description>
+Namen und Infocards aus einer einfachen TXT-Datei statt aus Resource-DLLs.
+
+Der Eintrag in freelancer.ini wird beim Aktivieren automatisch angelegt und beim Deaktivieren wieder entfernt.
+Mods mit eigenen Text-DLLs zuerst aktivieren, FL-TextResources zuletzt.
+
+Texte bearbeiten: im Mod Manager deaktivieren, mods\FL-TextResources\EXE\TextResources.txt bearbeiten, wieder aktivieren. Mehr dazu unter "View mod readme".
+
+EN: Names and infocards from a plain text file. Activate it after other mods that add resource DLLs.
+		</description>
+	</header>
+</script>

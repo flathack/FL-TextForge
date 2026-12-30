@@ -1,0 +1,20 @@
+
+TEXTE SCHREIBEN
+--------------------------------------------------------------------------------
+      [names]
+      458753 = Adler Mk II
+
+      [infocard 458755]
+      <center><b>Adler Mk II</b></center>
+
+      Jede Zeile wird ein Absatz.
+      <color=#FF8000>Nur für Piloten mit Lizenz.</color>
+
+- Die Nummer ist dieselbe wie bei ids_name und ids_info in den INI-Dateien.
+- Eine vorhandene Nummer ersetzt den Originaltext, eine neue legt einen Text an.
+- Neue Nummern nur aus dem Bereich nehmen, den TextResources.log nennt.
+- Formatierung: <b> <i> <u> <color=#RRGGBB> <center> <right>, jeweils mit
+  </b> </i> </u> </color> </center> </right> beenden.
+- Zeilen mit einem Semikolon am Anfang sind Kommentare.
+- Änderungen wirken nach einem Neustart des Spiels.
+- Tippfehler meldet TextResources.log mit Zeilennummer (Zeilen mit "PROBLEM:").
