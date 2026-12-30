@@ -1,5 +1,5 @@
 ================================================================================
-  FL-TextResources - names and infocards from a TXT file
+  FL TextForge - names and infocards from a TXT file
   Version for Freelancer Mod Manager (FLMM)
 ================================================================================
 
@@ -11,21 +11,21 @@ INSTALLATION
    Manager.
 
    If that does not work: remove ".flmod" from the end of the file name, extract
-   the ZIP and copy the folder "FL-TextResources" into the "mods" folder of the
+   the ZIP and copy the folder "FL-TextForge" into the "mods" folder of the
    Mod Manager. script.xml and EXE must be directly inside that folder.
 
-3. Select "FL-TextResources" in the Mod Manager and click "Activate".
+3. Select "FL TextForge" in the Mod Manager and click "Activate".
    This adds the entry to freelancer.ini automatically.
 
 4. Start the game once.
 
-Activate mods that have their own text DLLs first and FL-TextResources last.
+Activate mods that have their own text DLLs first and FL TextForge last.
 Freelancer assigns the numbers in the order of the DLLs.
 
 
 DOES IT WORK?
 --------------------------------------------------------------------------------
-After starting the game there is a file EXE\TextResources.log in the Freelancer
+After starting the game there is a file EXE\TextForge.log in the Freelancer
 folder. It lists the numbers that are free for new texts.
 
 
@@ -33,7 +33,7 @@ EDITING THE TXT FILE
 --------------------------------------------------------------------------------
 Always edit the file in the Mod Manager's folder:
 
-      mods\FL-TextResources\EXE\TextResources.txt
+      mods\FL-TextForge\EXE\TextForge.txt
 
 1. Click "Deactivate" in the Mod Manager.
 2. Edit and save the file.
@@ -51,7 +51,7 @@ FINISHING YOUR MOD
 --------------------------------------------------------------------------------
 TextPacker.exe turns the TXT file into ordinary resource DLLs, so that you can
 release your mod without TXT files. Download it from
-https://github.com/flathack/FL-TextResources/releases, copy it to the EXE folder
+https://github.com/flathack/FL-TextForge/releases, copy it to the EXE folder
 of your Freelancer folder while this mod is activated and double-click it. It
 writes the finished DLLs to the folder EXE\packed, your existing DLLs are not
 changed and all numbers stay the same.
@@ -67,11 +67,11 @@ You can also drag files onto TextPacker.exe:
 
 UNINSTALLING
 --------------------------------------------------------------------------------
-Click "Deactivate" in the Mod Manager. Only EXE\TextResources.log may be left
+Click "Deactivate" in the Mod Manager. Only EXE\TextForge.log may be left
 over, you can delete it.
 
 
 LICENSE
 --------------------------------------------------------------------------------
 MIT License, Copyright (c) 2026 flathack
-https://github.com/flathack/FL-TextResources
+https://github.com/flathack/FL-TextForge

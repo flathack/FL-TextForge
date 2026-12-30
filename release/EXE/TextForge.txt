@@ -1,4 +1,4 @@
-; TextResources.txt - names and infocards for Freelancer
+; TextForge.txt - names and infocards for Freelancer
 ;
 ; Lines starting with a semicolon are comments. All examples below are therefore
 ; switched off: to try one, remove the semicolon at the start of the line.
@@ -6,7 +6,7 @@
 ; The number is the same as in the INI files (ids_name / ids_info).
 ; An existing number replaces the original text, a new one adds a text.
 ;
-; IMPORTANT: after the first game start, EXE\TextResources.log lists the numbers
+; IMPORTANT: after the first game start, EXE\TextForge.log lists the numbers
 ; that are free for new texts. In unmodified Freelancer these are 458753 to 524287,
 ; in mods with their own DLLs they are different.
 

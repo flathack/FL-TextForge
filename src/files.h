@@ -1,4 +1,4 @@
-// File helpers shared by TextResources.dll and TextPacker.exe.
+// File helpers shared by TextForge.dll and TextPacker.exe.
 #pragma once
 
 #include <string>

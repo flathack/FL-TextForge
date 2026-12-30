@@ -1,5 +1,5 @@
 ================================================================================
-  FL-TextResources - names and infocards from a TXT file
+  FL TextForge - names and infocards from a TXT file
   Manual version (copy and paste)
 ================================================================================
 
@@ -11,14 +11,14 @@ INSTALLATION
    confirm merging the folders. The Freelancer folder is the one that already
    contains "DATA" and "EXE". You then have:
 
-      EXE\TextResources.dll
-      EXE\TextResources.txt
+      EXE\TextForge.dll
+      EXE\TextForge.txt
       EXE\TextPacker.exe      (only needed to finish a mod, see below)
 
 3. Back up EXE\freelancer.ini (just make a copy), then open it in a text
    editor. Find the [Resources] section and add this as its LAST DLL line:
 
-      DLL = TextResources.dll
+      DLL = TextForge.dll
 
    In unmodified Freelancer it then looks like this:
 
@@ -29,7 +29,7 @@ INSTALLATION
       DLL = EquipResources.dll
       DLL = OfferBribeResources.dll
       DLL = MiscTextInfo2.dll
-      DLL = TextResources.dll
+      DLL = TextForge.dll
 
    If a mod has added more DLLs, leave them as they are. The new line always
    goes at the very end, otherwise the numbers of the other DLLs shift.
@@ -42,10 +42,10 @@ because it would overwrite the entries of other mods.
 
 DOES IT WORK?
 --------------------------------------------------------------------------------
-After starting the game there is a file EXE\TextResources.log. It lists the
+After starting the game there is a file EXE\TextForge.log. It lists the
 numbers that are free for new texts.
 
-To try it out, find this line in EXE\TextResources.txt:
+To try it out, find this line in EXE\TextForge.txt:
 
       ;1268 = IT WORKS
 
@@ -69,11 +69,11 @@ You can also drag files onto TextPacker.exe:
 UNINSTALLING
 --------------------------------------------------------------------------------
 First change back any INI files that use numbers from the TXT file. Then remove
-the line "DLL = TextResources.dll" from freelancer.ini and delete
-TextResources.dll, .txt and .log and TextPacker.exe from the EXE folder.
+the line "DLL = TextForge.dll" from freelancer.ini and delete
+TextForge.dll, .txt and .log and TextPacker.exe from the EXE folder.
 
 
 LICENSE
 --------------------------------------------------------------------------------
 MIT License, Copyright (c) 2026 flathack
-https://github.com/flathack/FL-TextResources
+https://github.com/flathack/FL-TextForge

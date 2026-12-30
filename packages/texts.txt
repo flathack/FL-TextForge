@@ -12,10 +12,10 @@ WRITING TEXTS
 
 - The number is the same as for ids_name and ids_info in the INI files.
 - An existing number replaces the original text, a new one adds a text.
-- Take new numbers only from the range shown in TextResources.log.
+- Take new numbers only from the range shown in TextForge.log.
 - Formatting: <b> <i> <u> <color=#RRGGBB> <center> <right>, each closed with
   </b> </i> </u> </color> </center> </right>.
 - Lines starting with a semicolon are comments.
 - Changes take effect after restarting the game.
-- TextResources.log reports mistakes with their line number (lines with
+- TextForge.log reports mistakes with their line number (lines with
   "PROBLEM:").

@@ -1,15 +1,15 @@
 cmake_minimum_required(VERSION 3.16)
-project(FLTextResources LANGUAGES CXX RC)
+project(FLTextForge LANGUAGES CXX RC)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "TextResources.dll must be built as 32-bit (x86 / Win32).")
+    message(FATAL_ERROR "TextForge.dll must be built as 32-bit (x86 / Win32).")
 endif()
 
-add_library(TextResources SHARED src/dllmain.cpp src/files.cpp src/resource_hook.cpp src/text_file.cpp)
-set_target_properties(TextResources PROPERTIES PREFIX "")
+add_library(TextForge SHARED src/dllmain.cpp src/files.cpp src/resource_hook.cpp src/text_file.cpp)
+set_target_properties(TextForge PROPERTIES PREFIX "")
 add_executable(TextPacker tools/text_packer.cpp tools/text_packer.rc src/files.cpp src/text_file.cpp)
 
-foreach(target TextResources TextPacker)
+foreach(target TextForge TextPacker)
     set_target_properties(${target} PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
     target_compile_definitions(${target} PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     if(MSVC)

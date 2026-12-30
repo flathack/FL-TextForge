@@ -1,4 +1,4 @@
-// Reads TextResources.txt. Free of Windows headers so it can be tested natively.
+// Reads TextForge.txt. Free of Windows headers so it can be tested natively.
 #pragma once
 
 #include <cstdint>

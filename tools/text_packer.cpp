@@ -1,4 +1,4 @@
-// Turns the TXT files of TextResources.dll into ordinary resource DLLs, for the finished mod.
+// Turns the TXT files of TextForge.dll into ordinary resource DLLs, for the finished mod.
 #include <windows.h>
 
 #include <algorithm>
@@ -21,7 +21,7 @@ constexpr uint32_t kNamesPerBlock = 16;
 constexpr WORD kEnglishUs = 0x0409;
 
 const char kHelp[] =
-    "TextPacker - turns TextResources TXT files into ordinary resource DLLs\n\n"
+    "TextPacker - turns TextForge TXT files into ordinary resource DLLs\n\n"
     "  TextPacker.exe                    in the EXE folder: packs all texts into the DLLs they belong to\n"
     "  TextPacker.exe <folder>           the same for another folder that contains freelancer.ini\n"
     "  TextPacker.exe texts.txt          creates a new DLL\n"
@@ -69,7 +69,7 @@ std::string Read(const std::wstring& path)
     return bytes;
 }
 
-// TextResources.dll itself, under any name. It holds no texts, so an ordinary DLL takes its place.
+// TextForge.dll itself, under any name. It holds no texts, so an ordinary DLL takes its place.
 bool IsLoader(const std::string& dll) { return dll.find("Free IDs for new texts: ") != dll.npos; }
 
 std::string EmptyDll()
@@ -280,7 +280,7 @@ void PackGame(const std::wstring& folder)
             found = true;
         }
     }
-    if (!found) throw Error("[Resources] of freelancer.ini lists no TextResources.dll that has a TXT file");
+    if (!found) throw Error("[Resources] of freelancer.ini lists no TextForge.dll that has a TXT file");
     ReportTextProblems(texts);
 
     std::map<uint32_t, Texts> bySlot;

@@ -1,5 +1,5 @@
 <script>
-	<header name="FL-TextResources" savesafe="true">
+	<header name="FL TextForge" savesafe="true">
 		<scriptversion>
 			1.3
 		</scriptversion>
@@ -10,15 +10,15 @@
 Names and infocards from a plain TXT file instead of resource DLLs.
 
 Activating the mod adds the entry to freelancer.ini automatically, deactivating it removes the entry again.
-Activate mods with their own text DLLs first, FL-TextResources last.
+Activate mods with their own text DLLs first, FL TextForge last.
 
-Editing texts: deactivate the mod, edit mods\FL-TextResources\EXE\TextResources.txt, activate it again. See "View mod readme" for details.
+Editing texts: deactivate the mod, edit mods\FL-TextForge\EXE\TextForge.txt, activate it again. See "View mod readme" for details.
 		</description>
 	</header>
 	<!-- FLMM adds the DLL to [Resources] itself. This entry makes it restore freelancer.ini when the mod is deactivated. -->
 	<data file="EXE\freelancer.ini" method="append">
 		<source>
-			; FL-TextResources
+			; FL-TextForge
 		</source>
 	</data>
 </script>

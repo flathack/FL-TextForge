@@ -34,7 +34,7 @@ static std::wstring Infocard(unsigned id)
 
 int main(int argc, char**)
 {
-    for (const char* dll : {"resources.dll", "TextResources.dll", "original.dll", "OtherMod.dll"})
+    for (const char* dll : {"resources.dll", "TextForge.dll", "original.dll", "OtherMod.dll"})
     {
         g_modules.push_back(LoadLibraryA(dll));
         CHECK(g_modules.back());

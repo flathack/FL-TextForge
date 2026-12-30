@@ -1,4 +1,4 @@
-# FL-TextResources
+# FL TextForge
 
 **For Freelancer (2003) modders: write names and infocards in a TXT file, restart the game, done.**
 No IDS editor and no resource DLLs to rebuild while you work on your mod. When the mod is finished, `TextPacker.exe`
@@ -16,19 +16,29 @@ Fast, light and <color=#FF8000>expensive</color>.
 
 ![Infocard from the TXT file](docs/infocard.png)
 
+## Upgrading from FL-TextResources
+
+Back up your custom TXT files, the optional text folder and `freelancer.ini` first.
+For a manual install, replace `TextResources.dll` with `TextForge.dll` in the same
+`[Resources]` slot. Rename your existing `TextResources.txt` and optional `TextResources`
+folder to `TextForge.txt` and `TextForge`. Keep your own texts instead of overwriting them
+with the sample. For FLMM, deactivate the old mod first, migrate your texts into the new
+mod folder and activate FL TextForge in the same order. Do not load both versions.
+Check the ID range in `TextForge.log` before editing your INIs.
+
 ## Quick start
 
-1. Download `FL-TextResources-v…-Manual.zip` from the [latest release](https://github.com/flathack/FL-TextResources/releases/latest)
+1. Download `FL-TextForge-v…-Manual.zip` from the [latest release](https://github.com/flathack/FL-TextForge/releases/latest)
    and copy its `EXE` folder into your Freelancer folder.
 2. Add this as the **last** DLL line of `[Resources]` in `EXE\freelancer.ini`:
 
    ```ini
-   DLL = TextResources.dll
+   DLL = TextForge.dll
    ```
 
-3. Start the game once. `EXE\TextResources.log` now tells you which numbers are free, for example
+3. Start the game once. `EXE\TextForge.log` now tells you which numbers are free, for example
    `Free IDs for new texts: 458753 to 524287`.
-4. Write your texts in `EXE\TextResources.txt` and use the numbers in your INI files:
+4. Write your texts in `EXE\TextForge.txt` and use the numbers in your INI files:
 
    ```ini
    [Ship]
@@ -42,10 +52,10 @@ Fast, light and <color=#FF8000>expensive</color>.
 If no log file appears, the line in `freelancer.ini` is missing or the folder is write-protected, as below `C:\Program Files`.
 Keep a Freelancer copy for modding somewhere else, for example in `C:\Games`.
 
-Mistakes in the TXT file are listed in `TextResources.log` as `PROBLEM:` with their line number.
+Mistakes in the TXT file are listed in `TextForge.log` as `PROBLEM:` with their line number.
 
 If you use Freelancer Mod Manager, take the `…-FLMM.zip.flmod` package instead. It adds the line to `freelancer.ini`
-for you. Edit the TXT file in `mods\FL-TextResources\EXE\` while the mod is deactivated, the copy in the game folder is read-only.
+for you. Edit the TXT file in `mods\FL-TextForge\EXE\` while the mod is deactivated, the copy in the game folder is read-only.
 
 ## Writing texts
 
@@ -64,7 +74,7 @@ for you. Edit the TXT file in `mods\FL-TextResources\EXE\` while the mod is deac
 
 In names, `\n` creates a line break.
 
-**Splitting large mods:** all `*.txt` files in the folder `EXE\TextResources\` are read as well, in alphabetical order,
+**Splitting large mods:** all `*.txt` files in the folder `EXE\TextForge\` are read as well, in alphabetical order,
 for example `ships.txt` and `bases.txt`. If a number appears more than once, the last one wins.
 
 **Your own name:** rename the DLL and the TXT file together (`MyMod.dll` + `MyMod.txt`) and list that name in `freelancer.ini`.
@@ -80,12 +90,12 @@ your existing DLLs are not changed.
 Double-click `TextPacker.exe` in the `EXE` folder. It reads `freelancer.ini` and puts every text into the DLL its number belongs to:
 
 ```
-packed\TextResources.dll     your new texts, now an ordinary DLL
+packed\TextForge.dll     your new texts, now an ordinary DLL
 packed\NameResources.dll     the original DLL with the names you replaced
 ```
 
 Ship the DLLs from `packed` with your mod and leave out the TXT file. **No number changes** and the line in
-`freelancer.ini` stays the same. Keep the TXT file and the original `TextResources.dll` for the next version of your mod.
+`freelancer.ini` stays the same. Keep the TXT file and the original `TextForge.dll` for the next version of your mod.
 
 ### Single files
 
@@ -101,7 +111,7 @@ add `--replace` on the command line.
 For scripts: `TextPacker.exe <folder with freelancer.ini>` or `TextPacker.exe MyMod.txt [Other.dll] [--replace]`.
 The exit code is 0 if everything worked, 1 if there were problems (they are listed) and 2 if TextPacker had to stop.
 
-You can also ship the mod with `TextResources.dll` and the TXT file as they are. The original DLLs then stay untouched,
+You can also ship the mod with `TextForge.dll` and the TXT file as they are. The original DLLs then stay untouched,
 and players can edit the texts.
 
 **Shipping with FLMM:** put your new DLL into the main folder of your mod, not into its `EXE` folder. FLMM copies it to
@@ -114,7 +124,7 @@ can stay behind when the mod is deactivated. [How it works](#how-it-works) has t
 - As long as the texts are in the TXT file, programs that read resource DLLs directly do not see them, for example FLAtlas and
   server tools. The same applies to plugins that use `LoadString`. DLLs made by TextPacker do not have this limitation.
 - Changes take effect only after a restart.
-- Freelancer remakes that load resource DLLs only as data do not run `TextResources.dll`. Use DLLs made by TextPacker there.
+- Freelancer remakes that load resource DLLs only as data do not run `TextForge.dll`. Use DLLs made by TextPacker there.
 - Tested under Wine with the original game, FLServer, HD Edition, the data of Crossfire 2.0 (without its launcher) and FLMM 1.31.
   Reports from real Windows are welcome. Windows 10 or newer is recommended, older versions need the Universal C Runtime update.
 
@@ -140,12 +150,12 @@ come from testing with FLMM 1.31:
   restarted before the mod was deactivated.
 
 ```sh
-./build.sh       # MinGW-w64, creates TextResources.dll and TextPacker.exe in release/EXE
+./build.sh       # MinGW-w64, creates TextForge.dll and TextPacker.exe in release/EXE
 ./package.sh     # builds the downloads into dist/, takes the version as argument
 tests/run.sh     # TXT reader natively, then the DLL and TextPacker under Wine
 ```
 
-With Visual Studio: `cmake -S . -B build -A Win32 && cmake --build build --config Release` (not tested yet).
+With Visual Studio: `cmake -S . -B build -A Win32 && cmake --build build --config Release`.
 
 ## License
 
